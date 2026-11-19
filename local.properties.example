@@ -1,0 +1,20 @@
+# Copie as linhas abaixo para o seu local.properties real (na raiz do projeto).
+# Nunca envie suas chaves em mensagens nem publique o arquivo.
+
+# IA principal (grátis, sem cartão): chave da NVIDIA -> https://build.nvidia.com/settings/api-keys
+NVIDIA_API_KEY=nvapi-COLE_SUA_CHAVE_AQUI
+
+# Opcional: modelos da NVIDIA que enxergam imagem, separados por vírgula.
+# Se um não estiver disponível ou estiver sem cota, o app tenta o próximo.
+# NVIDIA_MODELS=meta/llama-4-maverick-17b-128e-instruct,google/gemma-3-27b-it,meta/llama-3.2-90b-vision-instruct
+
+# Opcional: modelos para a conversa comum (sem imagem).
+# NVIDIA_CHAT_MODELS=meta/llama-4-maverick-17b-128e-instruct,meta/llama-3.3-70b-instruct
+
+# Reserva automática (recomendado): se a NVIDIA falhar ou o limite acabar, o app usa o Gemini.
+# Chave grátis do Google AI Studio -> https://aistudio.google.com/apikey
+# GEMINI_API_KEY=COLE_SUA_CHAVE_AQUI
+# GEMINI_MODELS=gemini-3.1-flash-lite,gemini-3.5-flash-lite
+
+# Outra opção de reserva (só usada se não houver GEMINI_API_KEY): OpenRouter
+# OPENROUTER_API_KEY=COLE_SUA_CHAVE_AQUI

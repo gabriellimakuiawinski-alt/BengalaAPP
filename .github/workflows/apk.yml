@@ -1,0 +1,76 @@
+# Gera o APK do ACCESS a cada envio na branch main e publica numa Release do GitHub.
+# O app procura essas Releases para se atualizar sozinho.
+name: Gerar APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "firmware/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      # Número da versão: cresce sozinho a cada build (o app compara este número).
+      ACCESS_VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Preparar a assinatura
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ACCESS_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ACCESS_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            # Sem os segredos o código ainda é compilado e testado, mas nenhuma Release é publicada.
+            echo "::warning::Faltam os segredos ACCESS_KEYSTORE_BASE64 e ACCESS_KEYSTORE_PASSWORD (Settings > Secrets and variables > Actions). Nenhuma Release será publicada."
+            echo "SIGNED=false" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          echo "SIGNED=true" >> "$GITHUB_ENV"
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/access.jks"
+          echo "ACCESS_KEYSTORE_FILE=$RUNNER_TEMP/access.jks" >> "$GITHUB_ENV"
+          echo "ACCESS_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+
+      - name: Compilar e testar
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon testDebugUnitTest assembleRelease
+
+      - name: Nomear o APK
+        if: env.SIGNED == 'true'
+        id: apk
+        run: |
+          VERSION="3.2.${ACCESS_VERSION_CODE}"
+          cp app/build/outputs/apk/release/app-release.apk "ACCESS-${VERSION}.apk"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar a Release
+        if: env.SIGNED == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.apk.outputs.version }}
+          name: ACCESS ${{ steps.apk.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          body: ${{ github.event.head_commit.message }}
+          files: ACCESS-${{ steps.apk.outputs.version }}.apk
+          make_latest: "true"

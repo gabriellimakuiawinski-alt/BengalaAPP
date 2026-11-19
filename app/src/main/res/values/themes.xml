@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema escuro desde o primeiro quadro: evita o "flash" branco ao abrir o app. -->
+    <style name="Theme.Access" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/access_bg</item>
+        <item name="android:statusBarColor">@color/access_bg</item>
+        <item name="android:navigationBarColor">@color/access_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
