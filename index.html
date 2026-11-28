@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bengala Tech · ACCESS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap">
+<style>
+/* VOICE: lançamento de produto, calmo e preciso; escrito para ser ouvido (guia ACCESS).
+   IDEA: a vitrine de um estúdio de produto: a bengala inclinada gira sobre um disco claro, como uma lente.
+   PICTURE: a bengala impressa (preta, caixa cinza, ponteira dourada) no centro; ao abrir, a câmera entra na caixa e os componentes saem com nome.
+   COLOUR and TYPE: tokens ACCESS: azul-noite #0B1B3A e amarelo #FFC72C, superfícies claras; Atkinson Hyperlegible Next 800/700/400.
+   LAYOUT: palco de tela cheia com texto à esquerda e medidas à direita; seções em faixas cheias, bordas de 2px, sem sombras nem degradês. */
+:root{color-scheme:light dark;
+  --navy:#0B1B3A;--navy2:#132A52;--yellow:#FFC72C;
+  --surface:light-dark(#FFFFFF,#0B1B3A);--raised:light-dark(#F3F6FB,#132A52);--sunken:light-dark(#E3E8F1,#071228);
+  --ink:light-dark(#0B1B3A,#FFFFFF);--muted:light-dark(#44506B,#B8C4DE);
+  --line:light-dark(#C9D1E0,#2A3C66);--strong:light-dark(#6B7894,#7C8BAA);
+  --action:light-dark(#0B1B3A,#FFC72C);--action-h:light-dark(#1B2F5C,#FFD65C);--on-action:light-dark(#FFFFFF,#0B1B3A);
+  --link:light-dark(#1A4FD6,#8FB4FF);--warning:light-dark(#7A5200,#FFC72C);--success:light-dark(#00634A,#4FD1A5);
+  --focus:light-dark(#0B1B3A,#FFC72C);
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-contrast:more){:root{--ink:light-dark(#000,#FFF);--muted:light-dark(#1d2433,#E6E6E6);--strong:light-dark(#000,#FFF);--line:light-dark(#555,#8C8C8C)}}
+.navy{--surface:#0B1B3A;--raised:#132A52;--sunken:#071228;--ink:#FFFFFF;--muted:#B8C4DE;--line:#2A3C66;--strong:#7C8BAA;
+  --action:#FFC72C;--action-h:#FFD65C;--on-action:#0B1B3A;--link:#8FB4FF;--focus:#FFC72C;background:var(--surface);color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--surface);color:var(--ink);font:18px/28px var(--sans);overflow-x:clip}
+a{color:var(--link);text-decoration-thickness:2px;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,3.6vw,44px);line-height:1.1;font-weight:800}
+h3{font-size:24px;line-height:32px;font-weight:700}
+p{margin:0;max-width:62ch}
+.muted{color:var(--muted)}.cap{font-size:15px;line-height:22px;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:96px max(5vw,16px)}
+.raised{background:var(--raised)}
+.skip{position:absolute;left:16px;top:-90px;z-index:20;background:var(--yellow);color:var(--navy);padding:12px 20px;border-radius:12px;font-weight:700}
+.skip:focus{top:12px}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:0 28px;border-radius:12px;border:2px solid var(--action);background:var(--action);color:var(--on-action);font:700 18px/1 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--action-h);border-color:var(--action-h)}
+.btn.sec{background:transparent;color:var(--ink);border-color:var(--strong);min-height:48px;padding:0 16px;font-size:16px}
+.btn.sec:hover{background:var(--raised)}
+.btn.sec[aria-pressed=true]{border-color:var(--yellow);box-shadow:inset 0 0 0 2px var(--yellow)}
+
+/* ---------- herói ---------- */
+.hero{position:relative;min-height:max(760px,100svh);overflow:hidden;isolation:isolate}
+.top{position:absolute;inset:0 0 auto;z-index:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:20px max(5vw,16px)}
+.top nav ul{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;list-style:none}
+.top nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
+.top nav a:hover{background:var(--raised);text-decoration:underline}
+.stage{position:absolute;inset:0;z-index:1}
+.disc{position:absolute;left:calc(50% + var(--sx,0px));top:calc(50% + var(--sy,0px));width:min(64svh,38vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#E9EDF5;transition:scale 1.3s cubic-bezier(.6,0,.2,1)}
+.ring{position:absolute;left:calc(50% + var(--sx,0px));top:calc(50% + var(--sy,0px));width:min(72svh,43vw);aspect-ratio:1;translate:-50% -50%;transition:opacity .6s}
+.ring circle{fill:none;stroke:var(--yellow);stroke-width:1.1;stroke-linecap:round}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.copy{position:absolute;z-index:4;left:max(5vw,16px);top:50%;translate:0 -50%;width:min(390px,30vw);display:grid;gap:20px;transition:opacity .5s,translate .5s}
+.tag{justify-self:start;background:var(--yellow);color:var(--navy);font-weight:700;font-size:16px;line-height:24px;padding:4px 12px;border-radius:999px}
+.copy h1{font-size:clamp(48px,5.4vw,72px);line-height:1;font-weight:800}
+.copy .lead{font-size:20px;line-height:32px;color:var(--muted)}
+.stats{position:absolute;z-index:4;right:max(5vw,16px);top:50%;translate:0 -50%;margin:0;display:grid;gap:20px;width:200px;transition:opacity .5s,translate .5s}
+.stats div{border-left:4px solid var(--yellow);padding-left:16px}
+.stats dt{font-size:15px;line-height:22px;color:var(--muted)}
+.stats dd{margin:0;font-size:32px;line-height:40px;font-weight:800;white-space:nowrap}
+.bar{position:absolute;z-index:5;left:50%;bottom:28px;translate:-50% 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 32px);padding:8px;border-radius:20px;background:var(--navy);border:2px solid var(--line)}
+.bar .btn{min-height:56px}
+.bar .btn.main{min-height:56px;padding:0 24px}
+.hint{position:absolute;z-index:4;left:50%;bottom:112px;translate:-50% 0;font-size:15px;color:var(--muted);transition:opacity .4s}
+.inside{position:absolute;z-index:5;left:max(5vw,16px);top:104px;max-width:340px;display:grid;gap:8px;color:#0B1B3A;opacity:0;visibility:hidden;transition:opacity .5s .6s,visibility 0s 1.1s}
+.inside h2{font-size:32px;line-height:40px}
+.inside p{color:#44506B}
+.msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-weight:700;z-index:3}
+.hero.open .copy{opacity:0;translate:-24px -50%;pointer-events:none}
+.hero.open .stats{opacity:0;translate:24px -50%;pointer-events:none}
+.hero.open .hint,.hero.open .ring{opacity:0}
+.hero.open .disc{scale:4}
+.hero.open .inside{opacity:1;visibility:visible;transition:opacity .5s 1.2s,visibility 0s}
+@media (min-width:1001px){.hero.open .top{--ink:#0B1B3A;--raised:#DCE2EE;--focus:#0B1B3A}
+.hero.open .top .lg-ink{stroke:#0B1B3A}.hero.open .top .lg-dot{fill:#0B1B3A}}
+/* rótulos dos componentes */
+.labels{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s}
+.labels.on{opacity:1}
+.labels svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.labels path{fill:none;stroke:#0B1B3A;stroke-width:2}
+.labels path.act{stroke:#7A5200;stroke-width:3}
+.dot{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--yellow);color:#0B1B3A;border:2px solid #0B1B3A;display:grid;place-items:center;font:800 15px/1 var(--sans);pointer-events:auto;cursor:pointer;padding:0}
+.lab{position:absolute;width:240px;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:#FFFFFF;color:#0B1B3A;border:2px solid #0B1B3A;border-radius:12px;pointer-events:auto;cursor:pointer;text-align:left;font:inherit}
+.lab b{display:block;font-size:16px;line-height:22px}
+.lab span.d{display:block;font-size:15px;line-height:20px;color:#44506B}
+.lab .n{flex:none;width:28px;height:28px;border-radius:50%;background:#0B1B3A;color:#FFC72C;display:grid;place-items:center;font-weight:800;font-size:15px}
+.lab.act,.dot.act{background:var(--yellow)}
+.lab.act .d{color:#0B1B3A}
+.legend{display:none}
+
+/* ---------- seções ---------- */
+.head{display:grid;gap:16px;margin-bottom:56px;max-width:760px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.flow li{display:grid;gap:12px;align-content:start;position:relative}
+.flow .ic{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--yellow);position:relative;z-index:1}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:35px;left:84px;right:-12px;border-top:2px dashed var(--strong)}
+.flow .ic .ico{width:32px;height:32px}
+.comps{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.comp{display:grid;gap:10px;align-content:start;padding:24px;background:var(--surface);border:2px solid var(--line);border-radius:20px}
+.comp .row{display:flex;gap:12px;align-items:center}
+.comp .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--yellow);color:#0B1B3A;display:grid;place-items:center;font-weight:800}
+.comp .cspec{font-weight:700;font-size:16px}
+.comp .btn.sec{justify-self:start;margin-top:4px}
+.comps-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.comps-top .head{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tile{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:start;padding:28px;border:2px solid var(--line);border-radius:20px;background:var(--raised)}
+.tile .ic{grid-row:span 2;width:72px;height:72px;border-radius:20px;background:var(--yellow);color:var(--navy);display:grid;place-items:center}
+.tile .ic .ico{width:40px;height:40px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin:0;padding:0;list-style:none}
+.feat li{display:flex;gap:12px;align-items:flex-start;padding-top:16px;border-top:2px solid var(--line)}
+.feat .ico{color:var(--success);margin-top:2px;width:28px;height:28px}
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.spec dl{margin:0}
+.spec dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:2px solid var(--line)}
+.spec dt{font-weight:700}.spec dd{margin:0;text-align:right}
+.alert{display:flex;gap:16px;align-items:flex-start;padding:16px;border-radius:12px;border:2px solid var(--warning);background:var(--surface)}
+.alert .ico{color:var(--warning);width:28px;height:28px}
+.alert.info{border-color:var(--link)}.alert.info .ico{color:var(--link)}
+.stack{display:grid;gap:20px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between;align-items:center}
+
+/* ---------- telas estreitas ---------- */
+@media (max-width:1000px){
+  .hero{min-height:0;display:flex;flex-direction:column;padding-top:88px}
+  .top{position:absolute}
+  .copy{position:static;translate:none;width:auto;padding:24px 16px 8px}
+  .hero.open .copy{opacity:1;translate:none;pointer-events:auto}
+  .stage{position:relative;inset:auto;height:72svh;min-height:480px;overflow:hidden}
+  .disc{width:min(60svh,82vw)}.ring{width:min(68svh,92vw)}
+  .bar{position:static;translate:none;margin:12px auto 0;width:auto}
+  .hint{bottom:12px}
+  .stats{position:static;translate:none;width:auto;grid-template-columns:repeat(2,minmax(0,1fr));padding:24px 16px 40px}
+  .hero.open .stats{opacity:1;translate:none}
+  .inside{top:16px;left:16px;right:16px}
+  .lab{display:none}.labels path{display:none}
+  .legend{list-style:none;margin:0;padding:16px;display:none;gap:8px}
+  .hero.open .legend{display:grid}
+  .legend li{display:flex;gap:12px;align-items:flex-start}
+  .legend .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--yellow);color:#0B1B3A;display:grid;place-items:center;font-weight:800;font-size:15px}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li::after{display:none}
+  .feat{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width:640px){.band{padding:64px 16px}.top nav{display:none}.tiles,.flow,.feat{grid-template-columns:1fr}.stage{height:66svh}}
+.dl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:64px;align-items:center}
+.qrbox{justify-self:center;display:grid;gap:12px;justify-items:center;text-align:center}
+.qr{display:block;width:min(280px,70vw);height:auto;aspect-ratio:1;border-radius:20px;background:#fff}
+.how{margin:0;padding-left:24px;display:grid;gap:8px;color:var(--muted)}
+.sqr{display:flex;gap:16px;align-items:center}.sqr .qr{width:112px;border-radius:12px;flex:none}
+@media (max-width:1000px){.dl{grid-template-columns:1fr;gap:40px}}
+/* ---------- apresentação ---------- */
+.hero.present{position:fixed;inset:0;z-index:50;min-height:0;height:100svh}
+.hero.present .copy,.hero.present .stats,.hero.present .top nav{opacity:0;visibility:hidden;pointer-events:none}
+.hero.present canvas{touch-action:none}
+.prog{position:absolute;z-index:6;left:50%;top:34px;translate:-50% 0;display:none;gap:8px}
+.hero.present .prog{display:flex}
+.prog span{width:44px;height:6px;border-radius:999px;background:var(--line);transition:background .4s}
+.prog span.on{background:var(--yellow)}
+.hero.open .prog span:not(.on){background:#C9D1E0}
+.slides{position:absolute;inset:0;z-index:4;pointer-events:none}
+.sl{position:absolute;top:50%;translate:0 -50%;width:min(460px,34vw);display:grid;gap:20px;visibility:hidden;pointer-events:none}
+.sl.left{left:max(5vw,16px)}.sl.right{right:max(5vw,16px)}
+.sl.on{visibility:visible;pointer-events:auto}
+.sl>*{opacity:0;translate:0 18px;transition:opacity .5s,translate .6s cubic-bezier(.2,.7,.2,1)}
+.sl.on>*{opacity:1;translate:0 0;transition-delay:calc(var(--i,0)*90ms + 450ms)}
+.sl h2{font-size:clamp(34px,3.4vw,48px);line-height:1.08}
+.sl p{color:var(--muted)}
+.big{display:grid;gap:6px;border-left:4px solid var(--yellow);padding-left:16px}
+.big b{font-size:clamp(44px,4.4vw,64px);line-height:1;font-weight:800;color:var(--yellow);white-space:nowrap}
+.big span{color:var(--muted);font-size:16px;line-height:22px}
+.idea{background:var(--raised);border:2px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:6px}
+.idea b{color:var(--yellow)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:k}
+.steps li{display:flex;gap:16px;align-items:center;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--raised);font-weight:700;counter-increment:k}
+.steps li::before{content:counter(k);flex:none;width:36px;height:36px;border-radius:50%;background:var(--yellow);color:#0B1B3A;display:grid;place-items:center;font-weight:800}
+.gest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gest div{padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--raised);display:grid;gap:4px}
+.gest .k{font-size:15px;color:var(--yellow);font-weight:700}
+.gest b{font-size:18px;line-height:24px}
+.team{display:grid;gap:4px;padding-top:16px;border-top:2px solid var(--line)}
+.sl p.thanks{font-size:clamp(32px,3vw,44px);line-height:1.1;font-weight:800;color:var(--ink)}
+.sl h2:focus,#t-inside:focus{outline:none}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.chk li{display:flex;gap:12px;align-items:flex-start}
+.chk .ico{color:var(--yellow);margin-top:2px}
+.chk li.todo .ico{color:var(--muted)}
+.bar .count{min-width:92px;text-align:center;font-weight:700;font-size:16px}
+.bar .pres-only{display:none}.hero.present .bar .pres-only{display:inline-flex}.hero.present .bar .cover-only{display:none}
+.kbd{font-size:15px;color:var(--muted)}
+@media (max-width:1000px){
+  .hero.present{display:flex;flex-direction:column;padding-top:72px;overflow:hidden}
+  .hero.present .copy,.hero.present .stats{display:none}
+  .hero.present .stage{height:46svh;min-height:0;flex:none}
+  .hero.present .slides{position:relative;inset:auto;flex:1;overflow:auto;padding:16px 16px 8px;pointer-events:auto}
+  .sl{position:static;translate:none;width:auto;display:none}
+  .sl.on{display:grid}
+  .hero.present .legend{flex:1;overflow:auto;padding:12px 16px}
+  .hero.present .inside{display:none}
+  .hero.present .bar{margin:8px auto 12px;flex-wrap:nowrap;gap:8px;padding:6px}
+  .hero.present .bar .btn{min-height:48px;padding:0 14px}
+  .hero.present .bar .t,#bFull{display:none!important}
+  .bar .count{min-width:64px}
+  .prog{left:auto;right:16px;translate:none;top:32px;gap:6px}.prog span{width:18px}
+  .gest{grid-template-columns:1fr 1fr}
+  .slides:not(:has(.sl.on)){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></symbol>
+  <symbol id="i-assistant" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8M6.4 6.6a8 8 0 1 0 11.2 0"/></symbol>
+  <symbol id="qr" viewBox="-4 -4 45 45"><rect x="-4" y="-4" width="45" height="45" fill="#fff"/><path fill="#0B1B3A" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM33 0h1v1h-1zM34 0h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM19 1h1v1h-1zM21 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM27 1h1v1h-1zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM33 3h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM27 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM31 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM34 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM11 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM29 11h1v1h-1zM30 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM34 12h1v1h-1zM35 12h1v1h-1zM36 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM36 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM36 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM32 15h1v1h-1zM35 15h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM31 16h1v1h-1zM33 16h1v1h-1zM34 16h1v1h-1zM35 16h1v1h-1zM36 16h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM32 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM35 18h1v1h-1zM36 18h1v1h-1zM2 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM35 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM36 21h1v1h-1zM1 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM35 22h1v1h-1zM36 22h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM1 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM5 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM28 25h1v1h-1zM31 25h1v1h-1zM34 25h1v1h-1zM35 25h1v1h-1zM36 25h1v1h-1zM0 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM36 26h1v1h-1zM1 27h1v1h-1zM3 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM36 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM34 28h1v1h-1zM35 28h1v1h-1zM36 28h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM36 29h1v1h-1zM0 30h1v1h-1zM1 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM17 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM33 30h1v1h-1zM35 30h1v1h-1zM36 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM0 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM10 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM0 33h1v1h-1zM2 33h1v1h-1zM3 33h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM8 33h1v1h-1zM9 33h1v1h-1zM10 33h1v1h-1zM11 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM17 33h1v1h-1zM19 33h1v1h-1zM20 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM34 33h1v1h-1zM35 33h1v1h-1zM0 34h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM9 34h1v1h-1zM12 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM20 34h1v1h-1zM22 34h1v1h-1zM28 34h1v1h-1zM31 34h1v1h-1zM32 34h1v1h-1zM34 34h1v1h-1zM35 34h1v1h-1zM36 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM9 35h1v1h-1zM10 35h1v1h-1zM11 35h1v1h-1zM12 35h1v1h-1zM13 35h1v1h-1zM15 35h1v1h-1zM18 35h1v1h-1zM21 35h1v1h-1zM22 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM31 35h1v1h-1zM0 36h1v1h-1zM1 36h1v1h-1zM2 36h1v1h-1zM3 36h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM11 36h1v1h-1zM14 36h1v1h-1zM16 36h1v1h-1zM17 36h1v1h-1zM19 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM24 36h1v1h-1zM25 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM30 36h1v1h-1zM35 36h1v1h-1zM36 36h1v1h-1z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.7v.01"/></symbol>
+</svg>
+
+<main id="conteudo">
+<section class="hero navy" id="inicio" aria-labelledby="t-hero">
+  <header class="top">
+    <a href="#inicio" aria-label="ACCESS, início">
+      <svg viewBox="-12 -4 502 108" width="150" height="32" aria-hidden="true" style="display:block"><g class="lg-ink" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M0 88L36 8L72 88"/><path d="M164.64 22.29A40 40 0 1 0 164.64 73.71"/><path d="M254.64 22.29A40 40 0 1 0 254.64 73.71"/><path d="M334 8H280V88H334M280 48H326"/><path transform="translate(340 0)" d="M59.92 15.14A26 20 0 1 0 40 48A26 20 0 1 1 20.08 80.86"/><path transform="translate(412 0)" d="M59.92 15.14A26 20 0 1 0 40 48A26 20 0 1 1 20.08 80.86"/></g><circle class="lg-dot" cx="36" cy="64" r="9" fill="#FFC72C"/></svg>
+    </a>
+    <nav aria-label="Principal"><ul>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#componentes">Componentes</a></li>
+      <li><a href="#funcoes">Funções</a></li>
+      <li><a href="#app">App</a></li>
+      <li><a href="#ficha">Ficha técnica</a></li>
+      <li><a href="#baixar">Baixar o app</a></li>
+    </ul></nav>
+  </header>
+
+  <div class="copy">
+    <span class="tag">ACCESS apresenta</span>
+    <h1 id="t-hero">Bengala Tech</h1>
+    <p class="lead">A bengala que vê o caminho e conta para você em voz alta. Feita para pessoas cegas e com baixa visão.</p>
+    <p class="kbd">Aperte a seta para a direita do teclado para começar a apresentação. Arraste a bengala para girar.</p>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="disc" aria-hidden="true"></div>
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" style="stroke-dasharray:0 3.77"/></svg>
+    <canvas id="cv" role="img" aria-label="Bengala Tech em 3D, inclinada e girando: manopla e tubos pretos, caixa cinza no alto e ponteira dourada."></canvas>
+    <div class="labels" id="labels" aria-hidden="true"><svg id="lines"></svg></div>
+    <div class="inside" id="inside">
+      <h2 tabindex="-1" id="t-inside">Por dentro da caixa</h2>
+      <p>Sete componentes. Toque em um número para ver o que ele faz.</p>
+    </div>
+    <p class="msg" id="msg" role="status">Carregando o modelo 3D.</p>
+  </div>
+
+  <div class="prog" id="prog" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <div class="slides" id="slides">
+    <article class="sl left" data-s="1" aria-labelledby="s1t">
+      <h2 id="s1t" tabindex="-1">A bengala comum sente o caminho, mas não diz o que há nele.</h2>
+      <div class="big"><b>7 milhões</b><span>de brasileiros têm deficiência visual, segundo o IBGE (PNS 2019).</span></div>
+      <p>Placas, portas, degraus e pessoas à frente continuam sem descrição para quem não enxerga.</p>
+      <div class="idea"><b>Nossa ideia</b><span>Colocar uma câmera na bengala e deixar o celular descrever o caminho em voz alta.</span></div>
+    </article>
+    <article class="sl left" data-s="2" aria-labelledby="s2t">
+      <h2 id="s2t" tabindex="-1">Do botão até a voz</h2>
+      <ol class="steps">
+        <li>Aperte o botão na manopla</li>
+        <li>A câmera de 120° tira a foto</li>
+        <li>A foto vai por Bluetooth para o app</li>
+        <li>A IA descreve e o app fala em voz alta</li>
+      </ol>
+      <p>Toda a eletrônica fica no alto, perto da mão. Ninguém precisa olhar para a tela.</p>
+    </article>
+    <article class="sl right" data-s="4" aria-labelledby="s4t">
+      <h2 id="s4t" tabindex="-1">Um botão, quatro gestos</h2>
+      <div class="gest">
+        <div><span class="k">1 toque</span><b>Foto e descrição</b></div>
+        <div><span class="k">2 toques</span><b>Mapa por voz</b></div>
+        <div><span class="k">3 toques</span><b>Localização para um contato de emergência</b></div>
+        <div><span class="k">Segurar</span><b>Assistente por voz</b></div>
+      </div>
+      <p>No app ACCESS: TalkBack, alto contraste, voz ajustável e vibração em cada aviso. Recolhida, a bengala fica com cerca de 75 cm.</p>
+      <p class="cap">Os gestos de 2 toques, 3 toques e segurar chegam na próxima versão do firmware.</p>
+    </article>
+    <article class="sl left" data-s="5" aria-labelledby="s5t">
+      <h2 id="s5t" tabindex="-1">Onde estamos</h2>
+      <ul class="chk">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Bengala impressa em 3D, em PETG, com 1,45 m aberta e cerca de 620 g.</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>App Android rodando no celular, com o protocolo Bluetooth testado.</span></li>
+        <li class="todo"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>Próximos passos: gestos do botão, IA num servidor próprio e testes na rua.</span></li>
+      </ul>
+      <div class="team"><b>Equipe 2TI01 · Senac Nações Unidas</b><span class="muted">Gabriel Lima, Raul Barbosa, Breno Souza, Lucas Sivete e Bruno Eyki. Ideia original de Arthur.</span></div>
+      <div class="sqr"><svg class="qr" role="img" aria-label="Código QR para baixar o app ACCESS"><use href="#qr"/></svg><span><b>Baixe o app</b><br><span class="muted">Aponte a câmera do celular Android.</span></span></div>
+      <p class="thanks">Obrigado! Perguntas?</p>
+    </article>
+  </div>
+
+  <ol class="legend" id="legend" aria-label="Componentes à mostra"></ol>
+
+  <div class="bar" role="group" aria-label="Controles">
+    <button class="btn main cover-only" id="bPres">Apresentar <span aria-hidden="true">▶</span></button>
+    <button class="btn sec cover-only" id="bOpen" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg><span>Abrir a caixa</span></button>
+    <button class="btn sec cover-only" id="bPause" aria-pressed="false">Pausar o giro</button>
+    <button class="btn sec pres-only" id="bPrev" aria-label="Slide anterior"><span aria-hidden="true">◀</span><span class="t">Anterior</span></button>
+    <span class="count pres-only" id="count" aria-live="polite">1 de 5</span>
+    <button class="btn main pres-only" id="bNext" aria-label="Próximo slide"><span class="t">Próximo</span><span aria-hidden="true">▶</span></button>
+    <button class="btn sec pres-only" id="bFull">Tela cheia</button>
+    <button class="btn sec pres-only" id="bExit">Sair</button>
+  </div>
+
+  <dl class="stats" aria-label="Medidas principais">
+    <div><dt>Aberta</dt><dd>1,45 m</dd></div>
+    <div><dt>Fechada</dt><dd>75 cm</dd></div>
+    <div><dt>Peso</dt><dd>620 g</dd></div>
+    <div><dt>Bateria</dt><dd>6 a 8 h</dd></div>
+  </dl>
+  <p class="cap" id="status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+</section>
+
+<section class="band" id="como-funciona" aria-labelledby="t-como">
+  <div class="wrap">
+    <div class="head"><h2 id="t-como">Do botão até a voz, em poucos segundos</h2>
+      <p class="muted">Tudo acontece perto da sua mão. Os tubos não levam fio, então abrir e fechar a bengala nunca puxa um cabo.</p></div>
+    <ol class="flow">
+      <li><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-power"/></svg></span><h3>Aperte o botão</h3><p class="muted">Ele fica na manopla, sob o dedo indicador. Você também pode pedir a foto pelo app.</p></li>
+      <li><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg></span><h3>A câmera fotografa</h3><p class="muted">Uma lente de 120° na frente da caixa vê o caminho logo à frente.</p></li>
+      <li><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg></span><h3>O celular recebe</h3><p class="muted">A foto vai por Bluetooth para o app ACCESS, que pede a descrição a uma inteligência artificial.</p></li>
+      <li><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-assistant"/></svg></span><h3>Você ouve</h3><p class="muted">O app fala o que há à sua frente e vibra para confirmar.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band raised" id="componentes" aria-labelledby="t-comp">
+  <div class="wrap">
+    <div class="comps-top">
+      <div class="head"><h2 id="t-comp">Sete componentes dentro da caixa</h2>
+        <p class="muted">Os números são os mesmos do modelo 3D. Escolha Mostrar no modelo para abrir a caixa com aquele componente em destaque.</p></div>
+    </div>
+    <div class="comps" id="comps"></div>
+  </div>
+</section>
+
+<section class="band navy" id="funcoes" aria-labelledby="t-func">
+  <div class="wrap">
+    <div class="head"><h2 id="t-func">Quatro funções na mão</h2>
+      <p class="muted">Cada função confirma em voz e por vibração, nunca só na tela.</p></div>
+    <div class="tiles">
+      <div class="tile"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg></span><h3>Tirar foto</h3><p class="muted">Fotografa e descreve o ambiente: obstáculos, placas, pessoas e portas.</p></div>
+      <div class="tile"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg></span><h3>Mapas</h3><p class="muted">Abre o Google Maps e começa a ouvir o destino que você falar.</p></div>
+      <div class="tile"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-assistant"/></svg></span><h3>Assistente</h3><p class="muted">Conversa por voz para tirar dúvidas sobre o que está à sua volta.</p></div>
+      <div class="tile"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-power"/></svg></span><h3>Ligar</h3><p class="muted">Liga e desliga pela chave na lateral da caixa. Uma luz mostra se a bengala está conectada.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="app" aria-labelledby="t-app">
+  <div class="wrap">
+    <div class="head"><h2 id="t-app">Um app feito para ser ouvido</h2>
+      <p class="muted">O app ACCESS para Android funciona com o TalkBack e foi pensado para quem usa pouco ou nada a tela.</p></div>
+    <ul class="feat">
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Texto ampliado e tema de alto contraste.</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Velocidade da voz ajustável, com repetir e parar leitura.</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Vibração com padrões diferentes para cada aviso.</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Aviso falado quando a bengala conecta ou desconecta.</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Atalho Analisar agora na notificação, mesmo com a tela bloqueada.</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Histórico das descrições, para ouvir de novo quando quiser.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band navy" id="baixar" aria-labelledby="t-dl">
+  <div class="wrap dl">
+    <div class="stack">
+      <h2 id="t-dl">Baixe o app ACCESS</h2>
+      <p class="muted">Para celulares Android 8 ou mais novos. Aponte a câmera para o código ou toque no botão, baixe o arquivo ACCESS que termina em .apk e instale. Se o Android pedir, permita instalar apps desta fonte.</p>
+      <div><a class="btn" href="https://github.com/gabriellimakuiawinski-alt/BengalaAPP/releases/latest"><svg class="ico" aria-hidden="true"><use href="#i-dl"/></svg>Baixar o APK</a></div>
+      <ol class="how">
+        <li>Pareie a bengala no Bluetooth do celular.</li>
+        <li>No app, abra Ajustes e depois Chaves da IA, e cole uma chave gratuita da NVIDIA.</li>
+        <li>Depois de instalado, o app avisa sozinho quando sai uma versão nova.</li>
+      </ol>
+    </div>
+    <div class="qrbox"><svg class="qr" role="img" aria-label="Código QR que abre a página de download do app ACCESS"><use href="#qr"/></svg><p class="cap">Abre a página de download no GitHub</p></div>
+  </div>
+</section>
+
+<section class="band raised" id="ficha" aria-labelledby="t-ficha">
+  <div class="wrap spec">
+    <div class="stack">
+      <h2 id="t-ficha">Ficha técnica</h2>
+      <p class="muted">Impressa em PETG, em partes que você troca sozinho: a manopla e a ponteira encaixam e se prendem com um manípulo de girar.</p>
+      <div class="alert info"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div><strong>Informação</strong><p>A bengala já foi impressa: toda em preto, com a caixa cinza e a ponteira dourada, as mesmas cores do modelo 3D.</p></div></div>
+      <div class="alert" role="note"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div><strong>Atenção</strong><p>A inteligência artificial pode errar. Use a Bengala Tech com os cuidados de sempre, não como única garantia ao caminhar.</p></div></div>
+    </div>
+    <dl>
+      <div><dt>Comprimento aberta</dt><dd>até 1,45 m</dd></div>
+      <div><dt>Comprimento fechada</dt><dd>cerca de 75 cm</dd></div>
+      <div><dt>Peso</dt><dd>cerca de 620 g</dd></div>
+      <div><dt>Tubos</dt><dd>4 telescópicos de 30 cm</dd></div>
+      <div><dt>Caixa</dt><dd>50 × 48 × 190 mm</dd></div>
+      <div><dt>Câmera</dt><dd>OV2640 de 120°, com filtro IR</dd></div>
+      <div><dt>Placa</dt><dd>ESP32-CAM com base de gravação</dd></div>
+      <div><dt>Conexão</dt><dd>Bluetooth</dd></div>
+      <div><dt>Bateria</dt><dd>1 célula 18650, de 6 a 8 h</dd></div>
+      <div><dt>Carga</dt><dd>USB-C na lateral da caixa</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="band navy">
+  <div class="wrap">
+    <svg viewBox="-12 -4 502 164" width="280" height="91" role="img" aria-label="ACCESS"><g fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M0 88L36 8L72 88"/><path d="M164.64 22.29A40 40 0 1 0 164.64 73.71"/><path d="M254.64 22.29A40 40 0 1 0 254.64 73.71"/><path d="M334 8H280V88H334M280 48H326"/><path transform="translate(340 0)" d="M59.92 15.14A26 20 0 1 0 40 48A26 20 0 1 1 20.08 80.86"/><path transform="translate(412 0)" d="M59.92 15.14A26 20 0 1 0 40 48A26 20 0 1 1 20.08 80.86"/></g><circle cx="36" cy="64" r="9" fill="#FFC72C"/><g fill="#FFC72C"><circle cx="29" cy="122" r="4.5"/><circle cx="127" cy="122" r="4.5"/><circle cx="141" cy="122" r="4.5"/><circle cx="217" cy="122" r="4.5"/><circle cx="231" cy="122" r="4.5"/><circle cx="300" cy="122" r="4.5"/><circle cx="314" cy="136" r="4.5"/><circle cx="373" cy="136" r="4.5"/><circle cx="373" cy="150" r="4.5"/><circle cx="387" cy="122" r="4.5"/><circle cx="445" cy="136" r="4.5"/><circle cx="445" cy="150" r="4.5"/><circle cx="459" cy="122" r="4.5"/></g></svg>
+    <div class="stack">
+      <p>Tecnologia que dá autonomia a pessoas com deficiência.</p>
+      <p class="cap">Bengala Tech, um projeto de Gabriel Kuiawinski. Código do app e do firmware no <a href="https://github.com/gabriellimakuiawinski-alt/BengalaAPP">repositório do projeto no GitHub</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>
+{
+const COMPS=[
+  {id:'cam',n:'Câmera OV2640 de 120°',d:'Tira a foto do caminho.',long:'Lente grande-angular de 120° com filtro infravermelho, que mantém as cores certas de dia. Olha para a frente e um pouco para baixo, pela janela da caixa.',spec:'2 megapixels · 120° · filtro IR'},
+  {id:'esp',n:'ESP32-CAM AI-Thinker',d:'Processa e envia a foto.',long:'O cérebro da bengala. Tira a foto, comprime em JPEG e envia ao celular por Bluetooth. Fica inclinada a 35° num berço preto.',spec:'ESP32 · Bluetooth · memória PSRAM'},
+  {id:'mb',n:'Base ESP32-CAM-MB',d:'Grava o programa pela micro-USB.',long:'Placa de gravação encaixada atrás da ESP32-CAM. A entrada micro-USB fica num furo na lateral, para atualizar o programa sem abrir a caixa.',spec:'micro-USB · conversor CH340'},
+  {id:'bat',n:'Bateria 18650',d:'Dá de 6 a 8 horas de uso.',long:'Uma célula de íon-lítio reaproveitada de bateria de notebook, presa numa luva dentro do berço da bateria.',spec:'3,7 V · de 6 a 8 h'},
+  {id:'tp',n:'Carregador TP4056 USB-C',d:'Carrega e protege a bateria.',long:'Carrega a bateria pela entrada USB-C na lateral da caixa e protege contra carga e descarga excessivas.',spec:'USB-C · com proteção'},
+  {id:'mt',n:'Elevador MT3608',d:'Sobe a tensão para 5,1 V.',long:'Sobe a tensão da bateria, de 3,7 V para os 5,1 V que a ESP32-CAM precisa. O parafuso azul ajusta a tensão.',spec:'de 3,7 V para 5,1 V'},
+  {id:'sw',n:'Chave KCD11',d:'Liga e desliga a bengala.',long:'Chave basculante na lateral da caixa, fácil de achar pelo tato. Corta a energia da bateria quando desligada.',spec:'chave basculante · 2 posições'}
+];
+const $=id=>document.getElementById(id);
+const hero=$('inicio'),msg=$('msg'),status=$('status');
+/* cartões e legenda */
+$('comps').innerHTML=COMPS.map((c,i)=>`<article class="comp"><div class="row"><span class="n" aria-hidden="true">${i+1}</span><h3>${c.n}</h3></div><p class="muted">${c.long}</p><p class="cspec">${c.spec}</p><button class="btn sec" data-show="${c.id}">Mostrar no modelo</button></article>`).join('');
+$('legend').innerHTML=COMPS.map((c,i)=>`<li><span class="n" aria-hidden="true">${i+1}</span><span><b>${c.n}.</b> ${c.d}</span></li>`).join('');
+const labels=$('labels'),lines=$('lines');
+const dots=[],labs=[];
+COMPS.forEach((c,i)=>{const d=document.createElement('button');d.className='dot';d.textContent=i+1;d.tabIndex=-1;d.onclick=()=>setActive(c.id);labels.appendChild(d);dots.push(d);
+  const l=document.createElement('button');l.className='lab';l.tabIndex=-1;l.innerHTML=`<span class="n">${i+1}</span><span><b></b><span class="d"></span></span>`;
+  l.querySelector('b').textContent=c.n;l.querySelector('.d').textContent=c.d;l.onclick=()=>setActive(c.id);labels.appendChild(l);labs.push(l);});
+let active=null,api=null;
+function setActive(id){active=active===id?null:id;COMPS.forEach((c,i)=>{const on=c.id===active;dots[i].classList.toggle('act',on);labs[i].classList.toggle('act',on);});
+  if(api)api.highlight(active);if(active){const c=COMPS.find(x=>x.id===active);status.textContent=c.n+'. '+c.long;}}
+document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{hero.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  if(api){api.open(true);active=null;setActive(b.dataset.show);}});
+
+/* apresentação */
+let slide=0,cur0=0;
+const prog=[...$('prog').children],slEls=[...document.querySelectorAll('.sl')];
+slEls.forEach(a=>[...a.children].forEach((ch,i)=>ch.style.setProperty('--i',i)));
+const TITLES=['Capa','O problema e a ideia','Como funciona','Por dentro da caixa','Um botão, quatro gestos','Onde estamos'];
+function go(n){n=Math.max(0,Math.min(5,n));if(n===slide)return;slide=n;cur0=n;
+  const pres=n>0;hero.classList.toggle('present',pres);document.body.style.overflow=pres?'hidden':'';
+  slEls.forEach(a=>a.classList.toggle('on',+a.dataset.s===n));
+  prog.forEach((q,i)=>q.classList.toggle('on',i<n));
+  $('count').textContent=n+' de 5';$('bNext').disabled=n===5;
+  if(api)api.scene(n);
+  if(pres){status.textContent='Slide '+n+' de 5: '+TITLES[n]+'.';const h=document.querySelector('.sl.on h2')||$('t-inside');if(h)h.focus({preventScroll:true});}
+  else{status.textContent='Apresentação encerrada.';if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});$('bPres').focus({preventScroll:true});}}
+$('bPres').onclick=()=>{scrollTo(0,0);go(1);};
+$('bNext').onclick=()=>go(slide+1);$('bPrev').onclick=()=>go(slide-1);$('bExit').onclick=()=>go(0);
+$('bFull').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{status.textContent='O navegador não permitiu a tela cheia aqui. Use F11.';$('bFull').style.display='none';});}catch(e){$('bFull').style.display='none';}};
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||''))return;
+  if(e.key==='ArrowRight'||(slide&&e.key==='PageDown')){e.preventDefault();if(!slide)scrollTo(0,0);go(slide+1);}
+  else if(slide&&(e.key==='ArrowLeft'||e.key==='PageUp')){e.preventDefault();go(slide-1);}
+  else if(slide&&e.key==='Escape'){go(0);}});
+
+function hasGL(){try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')));}catch(e){return false;}}
+if(!window.THREE||!hasGL()){msg.textContent='Este navegador não conseguiu mostrar o modelo 3D. A lista de componentes abaixo continua funcionando.';}
+else fetch('model.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(start).catch(e=>{console.error(e);msg.textContent='Não foi possível carregar o modelo 3D. Recarregue a página para tentar de novo.';});
+
+function start(DATA){
+  msg.remove();
+  const cv=$('cv'),stage=$('stage');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(30,1,5,12000);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x33405e,0.75));
+  const key=new THREE.DirectionalLight(0xffffff,0.95);key.position.set(-500,900,1300);scene.add(key);
+  const fillL=new THREE.DirectionalLight(0xffffff,0.35);fillL.position.set(900,200,800);scene.add(fillL);
+  const rimW=new THREE.DirectionalLight(0xffd65c,0.9);rimW.position.set(1000,600,-1200);scene.add(rimW);
+  const rimC=new THREE.DirectionalLight(0xdce8ff,0.8);rimC.position.set(-1000,1200,-900);scene.add(rimC);
+  /* ponta fixa na base: base > precessão > inclinação > contra-giro > altura > modelo */
+  const precG=new THREE.Group(),tiltG=new THREE.Group(),faceG=new THREE.Group(),offG=new THREE.Group(),root=new THREE.Group();
+  scene.add(precG);precG.add(tiltG);tiltG.add(faceG);faceG.add(offG);offG.add(root);root.rotation.x=-Math.PI/2;
+  const lin=c=>new THREE.Color(c).convertSRGBToLinear();
+  const M=(c,r=.5,m=.05,e)=>{const o=new THREE.MeshStandardMaterial({color:lin(c),roughness:r,metalness:m});if(e){o.emissive=lin(e);o.emissiveIntensity=.8;}return o;};
+  const dec=(b,T)=>{const s=atob(b);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new T(u.buffer);};
+  /* pedestal com piso tátil */
+  const ped=new THREE.Group();scene.add(ped);
+  const pm=new THREE.Mesh(new THREE.CylinderGeometry(95,100,14,64),M('#132A52',.6,.1));pm.position.y=-7;ped.add(pm);
+  const ringM=new THREE.Mesh(new THREE.TorusGeometry(97,2.2,10,96),M('#FFC72C',.4,.2));ringM.rotation.x=Math.PI/2;ped.add(ringM);
+  const dotG=new THREE.CylinderGeometry(4,4.6,3,16),dotM=M('#FFC72C',.45,.1);
+  for(let x=-64;x<=64;x+=16)for(let z=-64;z<=64;z+=16){if(Math.hypot(x,z)>74||Math.hypot(x,z)<14)continue;const d=new THREE.Mesh(dotG,dotM);d.position.set(x,1.5,z);ped.add(d);}
+  /* bengala impressa */
+  const BLACK='#1E2024',GREY='#8E949E',GOLD='#C9A227';
+  const parts=[];let lid=null;
+  DATA.meshes.forEach(m=>{if(m.kind==='eletronica')return;
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(dec(m.v,Float32Array),3));g.setIndex(new THREE.BufferAttribute(dec(m.f,Uint32Array),1));g.computeVertexNormals();g.computeBoundingBox();
+    const k=m.grupo,col=k==='corpo'||k==='tampa_corpo'?GREY:k.startsWith('ponteira')?GOLD:BLACK;
+    const mesh=new THREE.Mesh(g,col===GOLD?M(col,.3,.8):M(col,col===GREY?.55:.45,.08));
+    mesh.userData={anchor:m.anchor,id:m.id};root.add(mesh);parts.push(mesh);if(m.id==='tampa_corpo')lid=mesh;});
+
+  /* ---------- eletrônica detalhada (mm, coordenadas do modelo) ---------- */
+  const comp={};
+  function grp(id,parent,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);(parent||root).add(g);if(id){comp[id]={g,meshes:[],base:new THREE.Vector3(x,y,z)};g.userData.comp=id;}return g;}
+  let cur=null;
+  function B(g,w,h,d,c,x,y,z,mt){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mt||M(c));m.position.set(x,y,z);g.add(m);if(cur)comp[cur].meshes.push(m);m.userData.comp=cur;return m;}
+  function C(g,r,h,c,x,y,z,ax,mt,seg){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg||28),mt||M(c));m.position.set(x,y,z);if(ax==='x')m.rotation.z=Math.PI/2;if(ax==='z')m.rotation.x=Math.PI/2;g.add(m);if(cur)comp[cur].meshes.push(m);m.userData.comp=cur;return m;}
+  function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;}
+  function decal(g,w,h,text,x,y,z,rx,ry,rz,size,col){const t=tex(512,Math.round(512*h/w),(c,W,H)=>{c.fillStyle=col||'#ffffff';c.font=`700 ${size||H*.55}px "Atkinson Hyperlegible Next",Arial,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,W/2,H/2);});
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,rz||0);g.add(m);return m;}
+  const METAL=()=>M('#C9CDD3',.32,.9),GOLDP=()=>M('#D4A933',.35,.85),CHIP=()=>M('#141518',.45,.1);
+  const anchors={};
+  const anchor=(id,g,x,y,z)=>{const o=new THREE.Object3D();o.position.set(x,y,z);g.add(o);anchors[id]=o;};
+
+  // 1-2-3: ESP32-CAM sobre a base MB, inclinadas 35°
+  const espC=grp('esp',null,.55,12,133.9);espC.rotation.x=-35*Math.PI/180;comp.cam={g:espC,meshes:[]};comp.mb={meshes:[]};
+  cur='esp';
+  B(espC,40,1.6,27,'#17191d',0,0,0,M('#17191d',.6,.1));
+  B(espC,15,1.9,14.5,null,5,1.75,0,METAL());B(espC,11,.4,.6,'#2a2d33',5,2.75,7);           // microSD
+  B(espC,3,1.3,10,null,-15.5,1.45,0,CHIP());                                               // conector da câmera
+  B(espC,1.4,1.6,1.4,'#f4f2e8',-17.6,1.6,9,M('#f4f2e8',.3,0,'#fff3c4'));                  // LED de flash
+  for(let i=0;i<5;i++)B(espC,1.6,.6,.8,'#8a6a3a',-17+i*2.4,1.1,-10.5);                    // resistores
+  B(espC,18,2.6,16,null,7,-2.1,0,METAL());decal(espC,14,4,'ESP32-S',7,-3.45,-2,Math.PI/2,0,Math.PI,null,'#5a5f66');
+  for(let i=0;i<6;i++)B(espC,.6,.1,7,null,16+i*.75,-.85,(i%2?1:-1)*0,GOLDP());             // antena
+  B(espC,5,1,6,null,-8,-1.3,3,CHIP());B(espC,6.5,1.6,3.5,null,-14,-1.6,-6,CHIP());          // PSRAM e regulador
+  B(espC,1.6,.6,.8,'#c8102e',-12,-1.1,-10,M('#c8102e',.4,0,'#c8102e'));                  // LED vermelho
+  [-11.43,11.43].forEach(z=>{B(espC,20.3,2.5,2.5,null,0,-2.05,z,CHIP());for(let i=0;i<8;i++)B(espC,.64,6,.64,null,-8.9+i*2.54,-3.8,z,GOLDP());});
+  cur='cam';
+  B(espC,8.5,2,8.5,null,-8.3,1.8,0,CHIP());
+  B(espC,6,.3,7,'#c7862a',-12.5,1.05,0,M('#c7862a',.5,.1));                               // cabo flat
+  C(espC,3.6,3.5,'#111',-8.3,4.55,0,'y',M('#101114',.35,.2));
+  C(espC,3.9,.7,null,-8.3,6.6,0,'y',GOLDP());
+  C(espC,2.5,.3,'#1b2a4a',-8.3,7,0,'y',M('#203a70',.08,.9));
+  anchor('cam',espC,-8.3,7.2,0);anchor('esp',espC,9,2.8,-4);
+  const mbG=grp(null,espC,0,-14.4,0);comp.mb.g=mbG;cur='mb';
+  B(mbG,40.5,1.6,27,'#121316',0,0,0,M('#121316',.6,.1));
+  [-11.43,11.43].forEach(z=>B(mbG,20.3,8.5,2.5,null,0,5.05,z,CHIP()));
+  B(mbG,6,2.8,7.6,null,18,-2.2,0,METAL());B(mbG,.4,1.8,6.4,'#222',21.05,-2.2,0);            // micro-USB
+  B(mbG,10,1.6,4,null,-2,-1.6,5,CHIP());B(mbG,6.5,1.6,3.5,null,8,-1.6,-7,CHIP());
+  [-13,-6].forEach(x=>{B(mbG,4.5,1.4,4.5,'#d8d8d8',x,-1.5,-8,METAL());C(mbG,1.3,1,'#111',x,-2.6,-8,'y');});
+  decal(mbG,22,4,'ESP32-CAM-MB',-4,-.85,-1,-Math.PI/2,0,0,null,'#d9dde4');
+  anchor('mb',mbG,18,-3.6,0);
+
+  // 4: bateria 18650
+  const batG=grp('bat',null,0,-9.8,74.25);cur='bat';
+  const wrap=tex(1024,512,(c,W,H)=>{c.fillStyle='#2f6fd1';c.fillRect(0,0,W,H);c.fillStyle='#ffffff';c.fillRect(0,H*.40,W,H*.2);c.fillStyle='#0B1B3A';c.font='800 80px "Atkinson Hyperlegible Next",Arial';c.textAlign='center';c.textBaseline='middle';c.font='800 64px "Atkinson Hyperlegible Next",Arial';for(let i=0;i<4;i++)c.fillText('18650',W*(1/8+i/4),H*.5);});
+  const bm=new THREE.MeshStandardMaterial({map:wrap,roughness:.4,metalness:.1});
+  C(batG,9.25,63,null,0,0,0,'z',bm,40).rotation.y=Math.PI;
+  C(batG,7.6,1.2,null,0,0,32,'z',METAL());C(batG,3.6,1.4,null,0,0,33.2,'z',METAL());C(batG,8.9,.8,null,0,0,-31.9,'z',METAL());
+  anchor('bat',batG,0,-9.4,8);
+
+  // 5: carregador TP4056 USB-C (prateleira)
+  const tpG=grp('tp',null,-8.3,11,48);cur='tp';
+  B(tpG,28,17,1.2,'#1c4fb0',0,0,.6,M('#1c4fb0',.55,.1));
+  B(tpG,7.3,9,3.2,null,-10.6,0,2.8,METAL());B(tpG,.4,7,1.6,'#1a1a1a',-14.3,0,2.8);
+  B(tpG,5,4,1.5,null,-1,2.5,1.95,CHIP());B(tpG,3,1.6,1.1,null,6,-4.5,1.75,CHIP());B(tpG,3,3,1,null,6,2.5,1.7,CHIP());
+  B(tpG,1.6,.8,.6,'#c8102e',2.5,-6,1.5,M('#c8102e',.4,0,'#c8102e'));B(tpG,1.6,.8,.6,'#2f6fd1',2.5,-4,1.5,M('#2f6fd1',.4,0,'#2f6fd1'));
+  [[-4,-6],[-4,-3.5],[1,6.5],[3,6.5]].forEach(([x,y])=>B(tpG,1.6,.8,.5,'#c8a46a',x,y,1.45));
+  [-6,-2.2,2.2,6].forEach(y=>B(tpG,2.4,2.6,.12,null,12.4,y,1.26,GOLDP()));
+  decal(tpG,12,2.8,'TP4056 TYPE-C',-1,-6.6,1.27,0,0,0,null,'#e9eef8');
+  anchor('tp',tpG,-14.5,0,4.4);
+
+  // 6: elevador MT3608 (contra a parede da frente, peças para dentro)
+  const mtG=grp('mt',null,0,20.8,80);cur='mt';
+  B(mtG,17,1.2,36,'#1c4fb0',0,0,0,M('#1c4fb0',.55,.1));
+  C(mtG,3.1,4.4,'#3b3d42',-3,-2.8,4,'y',M('#3b3d42',.5,.2),20);decal(mtG,5,2,'22',-3,-5.05,4,Math.PI/2,0,0,null,'#c9ccd1');
+  B(mtG,9.5,4.6,4.8,'#2f6fd1',0,-2.9,-11,M('#2f6fd1',.45,.05));C(mtG,1.3,1.2,null,5.3,-3.6,-11,'x',GOLDP());
+  B(mtG,3,1.1,1.6,null,4.5,-1.15,7,CHIP());B(mtG,4.3,2.3,2.6,null,3.5,-1.75,13,CHIP());B(mtG,.6,2.35,2.62,null,5.4,-1.75,13,METAL());
+  B(mtG,3.2,1.6,1.6,'#c8a46a',-5,-1.4,13);B(mtG,3.2,1.6,1.6,'#c8a46a',-5,-1.4,-3);
+  [-15.8,15.8].forEach(z=>[-5,5].forEach(x=>B(mtG,3,.12,2.4,null,x,-.66,z,GOLDP())));
+  decal(mtG,10,2.4,'MT3608',0,-.67,-4.5,Math.PI/2,0,Math.PI,null,'#e9eef8');
+  anchor('mt',mtG,0,-5.4,-11);
+
+  // 7: chave KCD11 na parede -X
+  const swG=grp('sw',null,-25,0,92);cur='sw';
+  B(swG,2,10.6,15.6,null,-1,0,0,CHIP());const rk=B(swG,2.4,8,13,'#25272c',-2.6,0,0,M('#25272c',.4,.1));rk.rotation.y=.18;
+  B(swG,11,8.6,13,null,5.5,0,0,CHIP());[-3.5,3.5].forEach(z=>B(swG,4,.5,3,null,12.8,0,z,METAL()));
+  decal(swG,6,3,'I  O',-3.9,0,0,0,-Math.PI/2,Math.PI/2,null,'#c9ccd1');
+  anchor('sw',swG,-3.9,0,0);
+  cur=null;
+
+  const allComp=[];['esp','cam','mb','bat','tp','mt','sw'].forEach(id=>comp[id].meshes.forEach(m=>{m.material.userData.base=m.material.emissive.clone();m.material.userData.bi=m.material.emissiveIntensity;allComp.push(m);}));
+  const HL=lin('#FFC72C');
+  function highlight(id){const fam=id==='cam'?['cam']:id==='esp'?['esp']:id?[id]:[];
+    ['esp','cam','mb','bat','tp','mt','sw'].forEach(k=>comp[k].meshes.forEach(m=>{const on=fam.includes(k);m.material.emissive.copy(on?HL:m.material.userData.base);m.material.emissiveIntensity=on?.45:m.material.userData.bi;}));}
+
+  /* ---------- animação ---------- */
+  const A=DATA.pos.aberta,F=DATA.pos.fechada;
+  const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+  const lerp=(a,b,k)=>a+(b-a)*k;
+  const az=(a,s)=>(A[a]??0)*(1-s)+(F[a]??0)*s;
+  function ends(t){let lo=1e9,hi=-1e9;parts.forEach(o=>{const b=o.geometry.boundingBox,z=az(o.userData.anchor,t);lo=Math.min(lo,b.min.z+z);hi=Math.max(hi,b.max.z+z);});return [lo,hi];}
+  const FACE=Math.PI-.6;
+  // estado atual (suavizado) e alvo de cada cena
+  const S={tilt:.34,tubes:0,shift:0,focus:0,prec:1,lift:.03};
+  const T=Object.assign({},S);
+  let p=0,pT=0,phi=0,paused=reduce;
+  let uYaw=0,uPitch=0,uZoom=1,lastTouch=-1e9;const ptrs=new Map();let pinch0=0,zoom0=1,moved=0;
+  let W=1,H=1,SC=null;
+  function size(){const r=stage.getBoundingClientRect();W=r.width;H=r.height;if(!W)return;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();lines.setAttribute('viewBox',`0 0 ${W} ${H}`);}
+  new ResizeObserver(size).observe(stage);size();
+  const v=new THREE.Vector3(),v2=new THREE.Vector3(),tg=new THREE.Vector3();
+  let last=performance.now();
+  function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(SC){T.shift=W<1000?0:SC.shift;T.lift=W<1000?0:SC.lift;}
+    const kS=reduce?1:1-Math.exp(-dt*2.6);
+    for(const n in S)S[n]+= (T[n]-S[n])*kS;
+    if(p!==pT){const st=reduce?1:dt/2.6;p=pT>p?Math.min(pT,p+st):Math.max(pT,p-st);}
+    const a=ease(p/.42),b=ease((p-.34)/.26),b2=ease((p-.48)/.2),c=ease((p-.6)/.4);
+    if(!paused)phi+=dt*.5*S.prec;
+    // volta sozinha para a vista inicial
+    if(!ptrs.size&&now-lastTouch>2500){const k=1-Math.exp(-dt*2.2);uYaw-=uYaw*k;uPitch-=uPitch*k;uZoom+=(1-uZoom)*k;}
+    const t=S.tubes,[lo,hi]=ends(t),Hc=hi-lo;
+    offG.position.y=-lo;
+    const tilt=S.tilt*(1-a);
+    precG.rotation.y=phi;tiltG.rotation.z=tilt;faceG.rotation.y=-phi+FACE*(1-a);
+    parts.forEach(o=>{const u=o.userData;let z=az(u.anchor,t),x=0,y=0;if(o===lid){y=-48*b;x=82*b2;z+=-6*b2;}o.position.set(x,y,z);});
+    const ex=(id,dx,dy,dz)=>{const k=comp[id];k.g.position.set(k.base.x+dx*c,k.base.y+dy*c,k.base.z+dz*c);};
+    ex('esp',-6,-100,18);espC.rotation.x=(-35+191*c)*Math.PI/180;mbG.position.set(0,-14.4-12*c,-30*c);
+    ex('bat',-50,-40,0);ex('tp',48,-40,-4);ex('mt',44,-72,20);ex('sw',-30,-14,0);tpG.rotation.x=1.15*c;swG.rotation.z=1.3*c;
+    // câmera
+    const tanF=Math.tan(THREE.MathUtils.degToRad(cam.fov)/2),asp=cam.aspect*(1-1.7*Math.abs(S.shift));
+    const Dfull=Math.max((Hc*Math.cos(tilt)/2+80)/tanF,(Hc*Math.sin(tilt)+110)/(tanF*Math.max(.3,asp)))*1.2;
+    const Tfull=v.set(0,Hc*Math.cos(tilt)/2,0).clone();
+    precG.updateMatrixWorld(true);const Ttop=root.localToWorld(v2.set(0,0,125)).clone();
+    const Dtop=Math.max(620,230/(tanF*Math.max(.3,asp)));
+    root.localToWorld(v2.set(0,0,95));const Topen=v2.clone().add(v.set(14,8,30));
+    const Dopen=Math.max(420,135/(tanF*cam.aspect));
+    tg.copy(Tfull).lerp(Ttop,S.focus).lerp(Topen,a);
+    const D=lerp(lerp(Dfull,Dtop,S.focus),Dopen,a)*uZoom;
+    const yaw=lerp(0,.29,a)+uYaw,pit=Math.max(-.45,Math.min(1.1,lerp(.07+.12*S.focus,.17,a)+uPitch));
+    cam.position.set(tg.x+D*Math.sin(yaw)*Math.cos(pit),tg.y+D*Math.sin(pit),tg.z+D*Math.cos(yaw)*Math.cos(pit));cam.lookAt(tg);
+    const lift=S.lift*(1-a);
+    cam.setViewOffset(W,H,-S.shift*W,lift*H,W,H);
+    hero.style.setProperty('--sx',(S.shift*W).toFixed(1)+'px');hero.style.setProperty('--sy',(-lift*H).toFixed(1)+'px');
+    R.render(scene,cam);
+    placeLabels(p>.93);
+    requestAnimationFrame(frame);}
+  /* rótulos com linhas */
+  function placeLabels(on){labels.classList.toggle('on',on);if(!on){lines.innerHTML='';return;}
+    const pts=COMPS.map((c,i)=>{anchors[c.id].getWorldPosition(v);v.project(cam);return {i,x:(v.x+1)/2*W,y:(1-v.y)/2*H};});
+    pts.forEach(q=>{dots[q.i].style.left=q.x+'px';dots[q.i].style.top=q.y+'px';});
+    if(W<1000){lines.innerHTML='';return;}
+    const LW=240,G=12,top=250,bottom=H-120;let paths='';
+    const sides=[pts.filter(q=>q.x<W/2),pts.filter(q=>q.x>=W/2)];
+    sides.forEach((arr,s)=>{arr.sort((m,n)=>m.y-n.y);const hs=arr.map(q=>labs[q.i].offsetHeight||60);
+      let ys=[],y=top;arr.forEach((q,k)=>{y=Math.max(y,q.y-hs[k]/2);ys.push(y);y+=hs[k]+G;});
+      let over=ys.length?ys[ys.length-1]+hs[hs.length-1]-bottom:0;if(over>0)for(let k=ys.length-1;k>=0;k--){ys[k]-=over;if(k&&ys[k]<ys[k-1]+hs[k-1]+G)over=ys[k-1]+hs[k-1]+G-ys[k];else break;}
+      arr.forEach((q,k)=>{const el=labs[q.i];const lx=s===0?Math.max(16,W*.05):W-Math.max(16,W*.05)-LW;el.style.left=lx+'px';el.style.top=ys[k]+'px';
+        const ey=ys[k]+hs[k]/2,ex=s===0?lx+LW:lx,mx=s===0?ex+28:ex-28;
+        paths+=`<path class="${COMPS[q.i].id===active?'act':''}" d="M${ex} ${ey}H${mx}L${q.x} ${q.y}"/>`;});});
+    lines.innerHTML=paths;}
+  requestAnimationFrame(frame);
+
+  /* mouse e toque: girar, aproximar; volta sozinha */
+  const touch=()=>lastTouch=performance.now();
+  cv.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});cv.setPointerCapture(e.pointerId);moved=0;touch();
+    if(ptrs.size===2){const [q1,q2]=[...ptrs.values()];pinch0=Math.hypot(q1.x-q2.x,q1.y-q2.y);zoom0=uZoom;}});
+  cv.addEventListener('pointermove',e=>{const q=ptrs.get(e.pointerId);if(!q)return;touch();
+    if(ptrs.size===1){const dx=e.clientX-q.x,dy=e.clientY-q.y;moved+=Math.abs(dx)+Math.abs(dy);uYaw-=dx*.008;uPitch+=dy*.006;}
+    q.x=e.clientX;q.y=e.clientY;
+    if(ptrs.size===2&&pinch0){const [q1,q2]=[...ptrs.values()];const d=Math.hypot(q1.x-q2.x,q1.y-q2.y);uZoom=Math.max(.3,Math.min(2.2,zoom0*pinch0/d));moved=99;}});
+  const up=e=>{const was=ptrs.size===1&&moved<6;ptrs.delete(e.pointerId);touch();if(!was||p<.9)return;const r=cv.getBoundingClientRect();
+    pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pt,cam);
+    const h=ray.intersectObjects(allComp)[0];if(h&&h.object.userData.comp)setActive(h.object.userData.comp);};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);});
+  const ray=new THREE.Raycaster(),pt=new THREE.Vector2();
+  // roda do mouse: aproxima sobre o disco (ou sempre durante a apresentação), sem roubar a rolagem da página
+  cv.addEventListener('wheel',e=>{const r=cv.getBoundingClientRect();const cx=r.left+r.width/2+S.shift*W,cy=r.top+r.height/2;
+    const inDisc=Math.hypot(e.clientX-cx,e.clientY-cy)<Math.min(r.width,r.height)*.36;
+    if(!hero.classList.contains('present')&&!inDisc&&p<.5)return;
+    e.preventDefault();uZoom=Math.max(.3,Math.min(2.2,uZoom*Math.exp(e.deltaY*.0012)));touch();},{passive:false});
+
+  /* cenas */
+  const SCENES=[
+    {tilt:.34,tubes:0,shift:0,focus:0,prec:1,lift:.03,open:0},
+    {tilt:.3,tubes:0,shift:.2,focus:0,prec:1,lift:.04,open:0},
+    {tilt:.16,tubes:0,shift:.2,focus:1,prec:.3,lift:0,open:0},
+    {tilt:.34,tubes:0,shift:0,focus:0,prec:1,lift:0,open:1},
+    {tilt:.3,tubes:1,shift:-.22,focus:0,prec:1,lift:.04,open:0},
+    {tilt:.34,tubes:0,shift:.2,focus:0,prec:1,lift:.04,open:0}];
+  function scene_(i){const sc=SCENES[i];SC=sc;
+    Object.assign(T,{tilt:sc.tilt,tubes:sc.tubes,focus:sc.focus,prec:sc.prec});
+    setOpen(!!sc.open);}
+  function setOpen(v){pT=v?1:0;hero.classList.toggle('open',v);bOpen.setAttribute('aria-pressed',String(v));bOpen.querySelector('span').textContent=v?'Fechar a caixa':'Abrir a caixa';
+    cv.setAttribute('aria-label',v?'Caixa da bengala aberta, com sete componentes fora dela: câmera, ESP32-CAM, base de gravação, bateria, carregador, elevador de tensão e chave liga e desliga.':'Bengala Tech em 3D, inclinada sobre uma base, com o alto girando em círculo: manopla e tubos pretos, caixa cinza e ponteira dourada.');
+    if(!v&&active)setActive(active);}
+  const bOpen=$('bOpen'),bP=$('bPause');
+  bOpen.onclick=()=>{setOpen(pT!==1);status.textContent=pT?'Caixa aberta. Sete componentes à mostra, numerados de 1 a 7.':'Caixa fechada.';};
+  const setPause=v=>{paused=v;bP.setAttribute('aria-pressed',String(v));bP.textContent=v?'Continuar o giro':'Pausar o giro';};
+  setPause(paused);bP.onclick=()=>setPause(!paused);
+  api={open:setOpen,highlight,scene:scene_};
+  scene_(cur0);
+}
+}
+</script>
+</body>
+</html>
