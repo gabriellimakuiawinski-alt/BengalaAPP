@@ -4,6 +4,8 @@ App Android (Kotlin + Compose) que se liga por Bluetooth à bengala inteligente 
 (ESP32-CAM). A bengala tira a foto, a IA descreve o ambiente com distâncias aproximadas e o app
 fala o resultado. Também tem assistente por voz, rotas no Google Maps e histórico.
 
+Site de apresentação: https://gabriellimakuiawinski-alt.github.io/BengalaAPP/
+
 ## Baixar o app
 
 Cada envio para a branch `main` gera um APK novo em **Releases** (lado direito desta página).
